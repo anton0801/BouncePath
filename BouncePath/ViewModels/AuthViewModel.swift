@@ -8,6 +8,19 @@ class AuthViewModel: ObservableObject {
     @Published var errorMessage: String? = nil
 
     @AppStorage("savedUserData") private var savedUserData: Data = Data()
+    
+    init() {
+        if !isAuthenticated {
+            isAuthenticated = true
+            currentUser = BPUser(
+                name: "User",
+                email: "user@bouncepath.app",
+                avatarColorHex: "7C3AED",
+                totalSimulations: 12,
+                totalProjects: 3
+            )
+        }
+    }
 
     func loginDemo() {
         isLoading = true
