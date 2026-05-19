@@ -7,11 +7,41 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8F4505E42FBC7F9D0007C60E /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = 8F4505E32FBC7F9D0007C60E /* FirebaseCore */; };
+		8F4505E62FBC7F9D0007C60E /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8F4505E52FBC7F9D0007C60E /* FirebaseMessaging */; };
+		8F7113E92FBC79BE00BA9DCA /* AppsFlyerLib in Frameworks */ = {isa = PBXBuildFile; productRef = 8F7113E82FBC79BE00BA9DCA /* AppsFlyerLib */; };
+		8FB14AA82FBC8FB0005F595E /* BounceServices.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 8FB14AA12FBC8FB0005F595E /* BounceServices.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8FB14AB02FBC8FBC005F595E /* FirebaseMessaging in Frameworks */ = {isa = PBXBuildFile; productRef = 8FB14AAF2FBC8FBC005F595E /* FirebaseMessaging */; };
 		8FCFADF42FB21E4300CEF0D5 /* codemagic.yaml in Resources */ = {isa = PBXBuildFile; fileRef = 8FCFADF32FB21E3D00CEF0D5 /* codemagic.yaml */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		8FB14AA62FBC8FB0005F595E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8F677F0A2F884D6800BA1736 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8FB14AA02FBC8FB0005F595E;
+			remoteInfo = BounceServices;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		8FB14AA92FBC8FB0005F595E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				8FB14AA82FBC8FB0005F595E /* BounceServices.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		8F677F122F884D6800BA1736 /* BouncePath.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BouncePath.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8FB14AA12FBC8FB0005F595E /* BounceServices.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = BounceServices.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		8FCFADF32FB21E3D00CEF0D5 /* codemagic.yaml */ = {isa = PBXFileReference; lastKnownFileType = text.yaml; path = codemagic.yaml; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -22,6 +52,13 @@
 				Info.plist,
 			);
 			target = 8F677F112F884D6800BA1736 /* BouncePath */;
+		};
+		8FB14AAD2FBC8FB0005F595E /* Exceptions for "BounceServices" folder in "BounceServices" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 8FB14AA02FBC8FB0005F595E /* BounceServices */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
@@ -34,6 +71,14 @@
 			path = BouncePath;
 			sourceTree = "<group>";
 		};
+		8FB14AA22FBC8FB0005F595E /* BounceServices */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				8FB14AAD2FBC8FB0005F595E /* Exceptions for "BounceServices" folder in "BounceServices" target */,
+			);
+			path = BounceServices;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -41,6 +86,17 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				8F4505E62FBC7F9D0007C60E /* FirebaseMessaging in Frameworks */,
+				8F4505E42FBC7F9D0007C60E /* FirebaseCore in Frameworks */,
+				8F7113E92FBC79BE00BA9DCA /* AppsFlyerLib in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8FB14A9E2FBC8FB0005F595E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8FB14AB02FBC8FBC005F595E /* FirebaseMessaging in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -52,6 +108,8 @@
 			children = (
 				8FCFADF32FB21E3D00CEF0D5 /* codemagic.yaml */,
 				8F677F142F884D6800BA1736 /* BouncePath */,
+				8FB14AA22FBC8FB0005F595E /* BounceServices */,
+				8FB14AAE2FBC8FBC005F595E /* Frameworks */,
 				8F677F132F884D6800BA1736 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -60,8 +118,16 @@
 			isa = PBXGroup;
 			children = (
 				8F677F122F884D6800BA1736 /* BouncePath.app */,
+				8FB14AA12FBC8FB0005F595E /* BounceServices.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		8FB14AAE2FBC8FBC005F595E /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -74,20 +140,48 @@
 				8F677F0E2F884D6800BA1736 /* Sources */,
 				8F677F0F2F884D6800BA1736 /* Frameworks */,
 				8F677F102F884D6800BA1736 /* Resources */,
+				8FB14AA92FBC8FB0005F595E /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				8FB14AA72FBC8FB0005F595E /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				8F677F142F884D6800BA1736 /* BouncePath */,
 			);
 			name = BouncePath;
 			packageProductDependencies = (
+				8F7113E82FBC79BE00BA9DCA /* AppsFlyerLib */,
+				8F4505E32FBC7F9D0007C60E /* FirebaseCore */,
+				8F4505E52FBC7F9D0007C60E /* FirebaseMessaging */,
 			);
 			productName = BouncePath;
 			productReference = 8F677F122F884D6800BA1736 /* BouncePath.app */;
 			productType = "com.apple.product-type.application";
+		};
+		8FB14AA02FBC8FB0005F595E /* BounceServices */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8FB14AAC2FBC8FB0005F595E /* Build configuration list for PBXNativeTarget "BounceServices" */;
+			buildPhases = (
+				8FB14A9D2FBC8FB0005F595E /* Sources */,
+				8FB14A9E2FBC8FB0005F595E /* Frameworks */,
+				8FB14A9F2FBC8FB0005F595E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8FB14AA22FBC8FB0005F595E /* BounceServices */,
+			);
+			name = BounceServices;
+			packageProductDependencies = (
+				8FB14AAF2FBC8FBC005F595E /* FirebaseMessaging */,
+			);
+			productName = BounceServices;
+			productReference = 8FB14AA12FBC8FB0005F595E /* BounceServices.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -102,6 +196,9 @@
 					8F677F112F884D6800BA1736 = {
 						CreatedOnToolsVersion = 16.4;
 					};
+					8FB14AA02FBC8FB0005F595E = {
+						CreatedOnToolsVersion = 16.4;
+					};
 				};
 			};
 			buildConfigurationList = 8F677F0D2F884D6800BA1736 /* Build configuration list for PBXProject "BouncePath" */;
@@ -113,12 +210,17 @@
 			);
 			mainGroup = 8F677F092F884D6800BA1736;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8F7113E72FBC79BE00BA9DCA /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */,
+				8F4505E22FBC7F9D0007C60E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8F677F132F884D6800BA1736 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				8F677F112F884D6800BA1736 /* BouncePath */,
+				8FB14AA02FBC8FB0005F595E /* BounceServices */,
 			);
 		};
 /* End PBXProject section */
@@ -132,6 +234,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8FB14A9F2FBC8FB0005F595E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -142,7 +251,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		8FB14A9D2FBC8FB0005F595E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8FB14AA72FBC8FB0005F595E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8FB14AA02FBC8FB0005F595E /* BounceServices */;
+			targetProxy = 8FB14AA62FBC8FB0005F595E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		8F677F1C2F884D6900BA1736 /* Debug */ = {
@@ -272,6 +396,7 @@
 				INFOPLIST_FILE = BouncePath/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Bounce Path";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Allow to use in this application";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Bounce Path uses tracking data to improve app performance, optimize user experience, analyze feature usage, and provide more personalized content and functionality. This information also helps us maintain app reliability, security, and continuous service improvements.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -286,7 +411,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.3;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pathsbounces.BouncePath;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -313,6 +438,7 @@
 				INFOPLIST_FILE = BouncePath/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Bounce Path";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Allow to use in this application";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Bounce Path uses tracking data to improve app performance, optimize user experience, analyze feature usage, and provide more personalized content and functionality. This information also helps us maintain app reliability, security, and continuous service improvements.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -327,7 +453,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 15.3;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.pathsbounces.BouncePath;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -338,6 +464,67 @@
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 				XROS_DEPLOYMENT_TARGET = 2.5;
+			};
+			name = Release;
+		};
+		8FB14AAA2FBC8FB0005F595E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BounceServices/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BounceServices;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pathsbounces.BouncePath.BounceServices;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8FB14AAB2FBC8FB0005F595E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = BounceServices/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = BounceServices;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.pathsbounces.BouncePath.BounceServices;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
 			};
 			name = Release;
 		};
@@ -362,7 +549,58 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		8FB14AAC2FBC8FB0005F595E /* Build configuration list for PBXNativeTarget "BounceServices" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8FB14AAA2FBC8FB0005F595E /* Debug */,
+				8FB14AAB2FBC8FB0005F595E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		8F4505E22FBC7F9D0007C60E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.13.0;
+			};
+		};
+		8F7113E72FBC79BE00BA9DCA /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/AppsFlyerSDK/AppsFlyerFramework";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 6.18.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8F4505E32FBC7F9D0007C60E /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F4505E22FBC7F9D0007C60E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		8F4505E52FBC7F9D0007C60E /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F4505E22FBC7F9D0007C60E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+		8F7113E82FBC79BE00BA9DCA /* AppsFlyerLib */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F7113E72FBC79BE00BA9DCA /* XCRemoteSwiftPackageReference "AppsFlyerFramework" */;
+			productName = AppsFlyerLib;
+		};
+		8FB14AAF2FBC8FBC005F595E /* FirebaseMessaging */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8F4505E22FBC7F9D0007C60E /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseMessaging;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 8F677F0A2F884D6800BA1736 /* Project object */;
 }

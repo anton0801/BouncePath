@@ -284,6 +284,53 @@ struct LiveSimulationView: View {
     }
 }
 
+struct OfflineView: View {
+    @EnvironmentObject var viewModel: BouncePathViewModel
+    
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                Color.black.ignoresSafeArea()
+                
+                LinearGradient(
+                    stops: [
+                        .init(color: Color(hex: "0B061A"), location: 0),
+                        .init(color: Color(hex: "1A0A35"), location: 0.4),
+                        .init(color: Color(hex: "2A0F4F"), location: 1)
+                    ],
+                    startPoint: .top, endPoint: .bottom
+                )
+                .ignoresSafeArea()
+                
+                // Ambient glow blobs (static, cheap)
+                Circle()
+                    .fill(Color.accentSoft.opacity(0.14))
+                    .frame(width: 300, height: 300)
+                    .blur(radius: 90)
+                    .offset(x: -90, y: -160)
+
+                Circle()
+                    .fill(Color.ballBlue.opacity(0.10))
+                    .frame(width: 220, height: 220)
+                    .blur(radius: 70)
+                    .offset(x: 110, y: 40)
+
+                Circle()
+                    .fill(Color.ballPink.opacity(0.09))
+                    .frame(width: 180, height: 180)
+                    .blur(radius: 60)
+                    .offset(x: -50, y: 220)
+                
+                Image("locked")
+                    .resizable()
+                    .frame(width: 250, height: 220)
+            }
+        }
+        .ignoresSafeArea()
+    }
+}
+
+
 // MARK: - Simulation Result View
 struct SimulationResultView: View {
     let simulation: Simulation

@@ -244,6 +244,135 @@ struct BudgetSimCard: View {
     }
 }
 
+
+struct BouncePathConsentView: View {
+    @ObservedObject var viewModel: BouncePathViewModel
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack {
+                LinearGradient(
+                    stops: [
+                        .init(color: Color(hex: "0B061A"), location: 0),
+                        .init(color: Color(hex: "1A0A35"), location: 0.4),
+                        .init(color: Color(hex: "2A0F4F"), location: 1)
+                    ],
+                    startPoint: .top, endPoint: .bottom
+                )
+                .ignoresSafeArea()
+
+                Circle()
+                    .fill(Color.accentSoft.opacity(0.14))
+                    .frame(width: 300, height: 300)
+                    .blur(radius: 90)
+                    .offset(x: -90, y: -160)
+
+                Circle()
+                    .fill(Color.ballBlue.opacity(0.10))
+                    .frame(width: 220, height: 220)
+                    .blur(radius: 70)
+                    .offset(x: 110, y: 40)
+
+                Circle()
+                    .fill(Color.ballPink.opacity(0.09))
+                    .frame(width: 180, height: 180)
+                    .blur(radius: 60)
+                    .offset(x: -50, y: 220)
+                
+                if geometry.size.width > geometry.size.height {
+                    PhysicsCanvas(vm: viewModel)
+                        .ignoresSafeArea()
+                        .blur(radius: 5)
+
+                    VStack {
+                        Image("logo")
+                            .resizable()
+                            .frame(width: 200, height: 200)
+                            .scaledToFill()
+                        
+                        Spacer()
+                    }
+                    .padding(.top, 12)
+                } else {
+                    PhysicsCanvas(vm: viewModel)
+                        .ignoresSafeArea()
+
+                    VStack {
+                        Spacer()
+                        Spacer()
+                        
+                        Image("logo")
+                            .resizable()
+                            .frame(width: 200, height: 200)
+                            .scaledToFill()
+                        
+                        Spacer()
+                    }
+                    .padding(.top, 12)
+                }
+                
+
+                VStack(spacing: 16) {
+                    Spacer()
+                    titleText
+                        .multilineTextAlignment(.center)
+                    subtitleText
+                        .multilineTextAlignment(.center)
+                    actionButtons
+                }
+                .padding(.bottom, 24)
+            }
+            .onAppear {
+                Task { @MainActor in viewModel.setup(size: geometry.size) }
+            }
+            .onDisappear { viewModel.stop() }
+        }
+        .ignoresSafeArea()
+        .preferredColorScheme(.dark)
+    }
+
+    private var titleText: some View {
+        Text("ALLOW NOTIFICATIONS ABOUT BONUSES AND PROMOS")
+            .font(.system(size: 23, weight: .black, design: .rounded))
+            .foregroundColor(.white)
+            .padding(.horizontal, 12)
+    }
+
+    private var subtitleText: some View {
+        Text("STAY TUNED WITH BEST OFFERS FROM OUR CASINO")
+            .font(.system(size: 14, weight: .bold, design: .rounded))
+            .foregroundColor(.white.opacity(0.7))
+            .padding(.horizontal, 12)
+    }
+
+    private var actionButtons: some View {
+        VStack(spacing: 16) {
+            Button {
+                viewModel.acceptConsent()
+            } label: {
+                Text("Yes, I Want Bоnusеs")
+                    .foregroundColor(.black)
+                    .font(.system(size: 16, weight: .heavy, design: .rounded))
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.white)
+                    .cornerRadius(12)
+            }
+
+            Button {
+                viewModel.skipConsent()
+            } label: {
+                Text("Skip")
+                    .font(.system(size: 16, weight: .medium, design: .rounded))
+                    .foregroundColor(.white)
+                    .opacity(0.4)
+            }
+        }
+        .padding(.horizontal, 42)
+    }
+}
+
+
 struct BudgetResultDetailView: View {
     let simulation: Simulation
     let totalBudget: Double

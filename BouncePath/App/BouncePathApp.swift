@@ -6,15 +6,16 @@ struct BouncePathApp: App {
     @StateObject private var authViewModel = AuthViewModel()
     @StateObject private var simulationStore = SimulationStore()
     @StateObject private var projectStore = ProjectStore()
+    
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var delegateApplication
 
     var body: some Scene {
         WindowGroup {
-            RootView()
+            SplashView()
                 .environmentObject(appState)
                 .environmentObject(authViewModel)
                 .environmentObject(simulationStore)
                 .environmentObject(projectStore)
-                .preferredColorScheme(appState.colorScheme)
         }
     }
 }
