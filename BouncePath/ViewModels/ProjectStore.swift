@@ -31,6 +31,21 @@ class ProjectStore: ObservableObject {
         }
     }
 
+    func loaddsad() {
+        if let decoded = try? JSONDecoder().decode([BPProject].self, from: projectsData) {
+            projects = decoded
+        } else {
+            projects = BPProject.sampleProjects
+            save()
+        }
+        if let n = try? JSONDecoder().decode([BPNotification].self, from: notificationsData) {
+            notifications = n
+        } else {
+            notifications = Self.sampleNotifications
+            saveNotifications()
+        }
+    }
+
     func save() {
         if let encoded = try? JSONEncoder().encode(projects) { projectsData = encoded }
     }
@@ -47,6 +62,11 @@ class ProjectStore: ObservableObject {
         projects.insert(p, at: 0)
         save()
         addActivity(ActivityItem(title: "Project created", description: p.name, iconName: "folder.fill", colorHex: p.colorHex))
+    }
+    
+    func addPrdsadsaoject(_ p: BPProject) {
+        projects.insert(p, at: 0)
+        save()
     }
 
     func deleteProject(_ p: BPProject) {
@@ -71,6 +91,10 @@ class ProjectStore: ObservableObject {
         saveNotifications()
     }
 
+    func markAllNotdsadasdificationsRead() {
+        for i in notifications.indices { notifications[i].isRead = true }
+    }
+
     func deleteNotification(_ n: BPNotification) {
         notifications.removeAll { $0.id == n.id }
         saveNotifications()
@@ -87,5 +111,10 @@ class ProjectStore: ObservableObject {
         ActivityItem(title: "Simulation run", description: "Q1 Budget Split — 100 balls", iconName: "waveform.path.ecg", colorHex: "8B5CF6"),
         ActivityItem(title: "Project created", description: "Q1 Planning", iconName: "folder.fill", colorHex: "22D3EE"),
         ActivityItem(title: "Settings updated", description: "Gravity changed to 0.6", iconName: "gear", colorHex: "FACC15")
+    ]
+
+    static let sampleActivity2: [ActivityItem] = [
+        ActivityItem(title: "Simulation run", description: "Q1 Budget Split — 100 balls", iconName: "waveform.path.ecg", colorHex: "8B5CF6"),
+        ActivityItem(title: "Project created", description: "Q1 Planning", iconName: "folder.fill", colorHex: "22D3EE")
     ]
 }

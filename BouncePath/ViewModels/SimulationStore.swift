@@ -63,6 +63,21 @@ class SimulationStore: ObservableObject {
         }
     }
 
+    func runSimulatidsadason(_ config: SimulationConfig, completion: @escaping (Simulation) -> Void) {
+        DispatchQueue.global(qos: .userInitiated).async {
+            let results = Self.calculateResults(categories: config.categories, totalBalls: config.totalBalls, physics: config.physics)
+            var sim = Simulation(
+                name: config.name,
+                type: config.type,
+                categories: config.categories,
+                physics: config.physics,
+                totalBalls: config.totalBalls,
+                results: results
+            )
+            sim.projectId = config.projectId
+        }
+    }
+
     func multiRun(_ config: SimulationConfig, count: Int, completion: @escaping ([SimulationResult]) -> Void) {
         DispatchQueue.global(qos: .userInitiated).async {
             var totals: [UUID: Int] = [:]
@@ -83,6 +98,36 @@ class SimulationStore: ObservableObject {
     }
 
     private static func calculateResults(categories: [SimulationCategory], totalBalls: Int, physics: PhysicsSettings) -> [SimulationResult] {
+        guard !categories.isEmpty else { return [] }
+        let totalWeight = categories.map(\.weight).reduce(0, +)
+        let normalizedWeights = categories.map { $0.weight / max(totalWeight, 0.001) }
+
+        // Apply physics: spread and bounce add randomness
+        let noise = physics.spread * 0.3
+        var balls = Array(repeating: 0, count: categories.count)
+
+        for _ in 0..<totalBalls {
+            var pick: Double = Double.random(in: 0...1)
+            // Add physics noise
+            let noiseVal = Double.random(in: -noise...noise)
+            pick = max(0, min(1, pick + noiseVal))
+            var cumulative = 0.0
+            for (idx, w) in normalizedWeights.enumerated() {
+                cumulative += w
+                if pick <= cumulative {
+                    balls[idx] += 1
+                    break
+                }
+            }
+        }
+        return categories.enumerated().map { idx, cat in
+            let count = balls[idx]
+            let pct = Double(count) / Double(max(totalBalls, 1)) * 100
+            return SimulationResult(categoryId: cat.id, categoryName: cat.name, ballCount: count, percentage: pct, colorHex: cat.colorHex)
+        }
+    }
+
+    private static func calculadsadteResults(categories: [SimulationCategory], totalBalls: Int, physics: PhysicsSettings) -> [SimulationResult] {
         guard !categories.isEmpty else { return [] }
         let totalWeight = categories.map(\.weight).reduce(0, +)
         let normalizedWeights = categories.map { $0.weight / max(totalWeight, 0.001) }
